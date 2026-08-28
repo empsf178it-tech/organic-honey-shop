@@ -29,17 +29,26 @@ body, html {
 
 /* Nav */
 .nav { 
-  position: absolute; 
+  position: fixed; 
   top: 0; 
   left: 0; 
   width: 100%; 
   padding: 1.5rem 4rem; 
   display: flex; 
   justify-content: space-between; 
-  z-index: 100; 
+  z-index: 1000; 
   text-transform: uppercase; 
   letter-spacing: 2px; 
   font-size: 14px; 
+  background-color: transparent;
+  transition: background-color 0.4s ease, padding 0.4s ease, border-bottom 0.4s ease;
+}
+.nav.scrolled {
+  background-color: rgba(5, 5, 5, 0.95);
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+  backdrop-filter: blur(10px);
 }
 .nav a { color: inherit; text-decoration: none; font-size: 14px; font-weight: 500; }
 .nav-cta-btn {
@@ -59,6 +68,41 @@ body, html {
   color: #000 !important;
 }
 .nav a:hover { opacity: 0.7; }
+
+.nav-brand {
+  font-weight: 500; 
+  font-size: 20px; 
+  display: flex; 
+  align-items: center; 
+  gap: 0.8rem; 
+  text-decoration: none; 
+  color: #fff;
+}
+.nav-brand-text {
+  display: flex; 
+  flex-direction: column; 
+  line-height: 1.2;
+}
+.nav-brand-title, .nav-brand-subtitle {
+  white-space: nowrap;
+}
+.nav-brand-subtitle {
+  font-size: 11px; 
+  color: #d4af37; 
+  letter-spacing: 3px; 
+  margin-top: 3px;
+  display: block;
+}
+.nav-right {
+  display: flex; 
+  gap: 2.5rem; 
+  align-items: center;
+}
+.nav-icon {
+  display: flex; 
+  align-items: center; 
+  justify-content: center;
+}
 
 /* Page CTAs */
 .primary-cta, .secondary-cta {
@@ -466,8 +510,8 @@ body, html {
 @media (max-width: 768px) {
   .hero-title { font-size: 48px; }
   .hero-subtitle { font-size: 20px; }
-  .nav { padding: 1rem; flex-direction: row; justify-content: space-between; align-items: center; text-align: left; }
-  .nav-right { gap: 1.5rem !important; justify-content: center; }
+  .nav, .nav.scrolled { padding: 1rem; flex-direction: row; justify-content: space-between; align-items: center; text-align: left; }
+  .nav-right { gap: 1.5rem; justify-content: center; }
   .intro-text h2, .section-title, .banner-content h2 { font-size: 36px; }
   .story-text h2 { font-size: 36px; }
   .newsletter-form { flex-direction: column; gap: 1rem; }
@@ -475,13 +519,24 @@ body, html {
   .ritual-content-images { flex-direction: column; }
   .ritual-content-images img { width: 100%; }
 }
+
+@media (max-width: 480px) {
+  .nav, .nav.scrolled { padding: 1rem 0.5rem; }
+  .nav-brand { font-size: 15px; gap: 0.4rem; }
+  .nav-brand svg { width: 22px; height: 22px; }
+  .nav-brand-subtitle { font-size: 8px; letter-spacing: 1.5px; }
+  .nav-right { gap: 0.5rem; }
+  .nav-cta-btn { padding: 0.4rem 0.6rem; font-size: 10px; letter-spacing: 0.5px; }
+  .nav-icon { display: inline-flex; }
+  .nav-icon svg { width: 18px; height: 18px; }
+}
 </style>
 </head>
 <body>
 
 <nav class="nav serif">
   <div class="nav-left">
-    <a href="index.html" style="font-weight: 500; font-size: 20px; display: flex; align-items: center; gap: 0.8rem; text-decoration: none; color: #fff;">
+    <a href="index.html" class="nav-brand">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.2" stroke-linejoin="round">
         <path d="M12 18c-2 0-3-2.5-3-5s1-4 3-4 3 1.5 3 4-1 5-3 5z" fill="#d4af37"/>
         <path d="M9.5 13h5 M10 15h4" stroke="#000" stroke-width="1"/>
@@ -492,15 +547,18 @@ body, html {
         <path d="M10 11 C 8 12, 6 14, 7 16 C 8 17, 10 15, 10 13 Z" fill="rgba(212,175,55,0.2)"/>
         <path d="M14 11 C 16 12, 18 14, 17 16 C 16 17, 14 15, 14 13 Z" fill="rgba(212,175,55,0.2)"/>
       </svg>
-      <div style="display: flex; flex-direction: column; line-height: 1.2;">
-        <span>HIVE & HERITAGE</span>
-        <span style="font-size: 11px; color: #d4af37; letter-spacing: 3px; margin-top: 3px;">PURE RAW HONEY</span>
+      <div class="nav-brand-text">
+        <span class="nav-brand-title">HIVE & HERITAGE</span>
+        <span class="nav-brand-subtitle">PURE RAW HONEY</span>
       </div>
     </a>
   </div>
-  <div class="nav-right" style="display: flex; gap: 2.5rem; align-items: center;">
+  <div class="nav-right">
     <a href="shop.html" class="nav-cta-btn sans">SHOP NOW</a>
-    <a href="shop.html" style="display: flex; align-items: center; justify-content: center;">
+    <a href="login.html" class="nav-icon" title="Sign In">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+    </a>
+    <a href="shop.html" class="nav-icon" title="Cart">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
     </a>
   </div>
@@ -659,6 +717,16 @@ body, html {
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
+  // Sticky Nav Logic
+  const nav = document.querySelector('.nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 50) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  });
+
   // Intersection Observer for scroll animations
   const observerOptions = {
     root: null,
