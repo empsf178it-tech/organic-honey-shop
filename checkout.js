@@ -44,7 +44,7 @@ function renderOrderSummary() {
     div.className = 'summary-item sans';
     div.innerHTML = `
       <div class="summary-item-img" style="width: 60px; height: 60px; flex-shrink: 0;">
-        <img src="images/shop${item.id}.png" alt="${item.title}" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">
+        <img src="images/shop${item.id}.webp" alt="${item.title}" style="width:100%; height:100%; object-fit:cover; border-radius:8px;">
       </div>
       <div class="summary-item-info" style="display: flex; flex-direction: column; justify-content: center; margin-left: 1rem;">
         <h4 style="margin: 0 0 0.2rem 0; font-size: 14px;">${item.title} <span style="color:#aaa; font-weight:normal;">(x${item.qty})</span></h4>
