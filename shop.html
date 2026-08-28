@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | HIVE & HERITAGE</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='1.2' stroke-linejoin='round'%3E%3Cpath d='M12 18c-2 0-3-2.5-3-5s1-4 3-4 3 1.5 3 4-1 5-3 5z' fill='%23d4af37'/%3E%3Cpath d='M9.5 13h5 M10 15h4' stroke='%23000' stroke-width='1'/%3E%3Ccircle cx='12' cy='7' r='2' fill='%23d4af37'/%3E%3Cpath d='M11 5 C 10 3.5, 8.5 3, 8.5 3 M13 5 C 14 3.5, 15.5 3, 15.5 3' stroke-linecap='round'/%3E%3Cpath d='M10 8 C 7 6, 4 7, 3 10 C 3 12, 6 13, 8 12 L 10 8 Z' fill='rgba(212,175,55,0.2)'/%3E%3Cpath d='M14 8 C 17 6, 20 7, 21 10 C 21 12, 18 13, 16 12 L 14 8 Z' fill='rgba(212,175,55,0.2)'/%3E%3Cpath d='M10 11 C 8 12, 6 14, 7 16 C 8 17, 10 15, 10 13 Z' fill='rgba(212,175,55,0.2)'/%3E%3Cpath d='M14 11 C 16 12, 18 14, 17 16 C 16 17, 14 15, 14 13 Z' fill='rgba(212,175,55,0.2)'/%3E%3C/svg%3E">
+<style>
+/* Reset and Globals */
+*, *::before, *::after { box-sizing: border-box; }
+body, html { 
+  margin: 0; 
+  padding: 0; 
+  background-color: #050505; 
+  color: #f4f4f0; 
+  font-family: 'Inter', sans-serif; 
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap');
+
+.serif { font-family: 'Playfair Display', serif; }
+.sans { font-family: 'Inter', sans-serif; }
+.italic { font-style: italic; }
+
+/* Nav */
+.nav { 
+  position: absolute; 
+  top: 0; 
+  left: 0; 
+  width: 100%; 
+  padding: 1.5rem 4rem; 
+  display: flex; 
+  justify-content: space-between; 
+  z-index: 100; 
+  text-transform: uppercase; 
+  letter-spacing: 2px; 
+  font-size: 14px; 
+}
+.nav a { color: inherit; text-decoration: none; transition: opacity 0.3s; }
+.nav a:hover { opacity: 0.7; }
+
+/* Shop Header */
+.shop-header {
+  position: relative;
+  text-align: center;
+  padding: 12rem 2rem 10rem;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  background: #050505 url('images/shopbg.png') no-repeat center 85%;
+  background-size: max(1000px, 70vw) auto;
+}
+.shop-header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(to bottom, rgba(5,5,5,0.7), rgba(5,5,5,0.3) 60%, #050505);
+  z-index: 1;
+}
+.shop-header > * {
+  position: relative;
+  z-index: 2;
+}
+.shop-title {
+  font-size: 56px;
+  margin-bottom: 1rem;
+  color: #d4af37;
+}
+.shop-subtitle {
+  font-size: 16px;
+  color: #ccc;
+  letter-spacing: 1px;
+}
+
+/* Shop Layout Container */
+.shop-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 3rem;
+  padding: 4rem 5% 8rem;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* Sidebar Filters */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: #0a0a0a;
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 12px;
+  padding: 1.5rem;
+  position: sticky;
+  top: 100px;
+}
+.sidebar-title {
+  font-size: 22px;
+  margin-bottom: 1rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.filter-group {
+  margin-bottom: 1.5rem;
+}
+.filter-group:last-child {
+  margin-bottom: 0;
+}
+.filter-group h4 {
+  font-size: 14px;
+  color: #d4af37;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+}
+.filter-option {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  cursor: pointer;
+  font-size: 15px;
+  color: #ccc;
+  transition: color 0.3s;
+}
+.filter-option:last-child {
+  margin-bottom: 0;
+}
+.filter-option:hover {
+  color: #fff;
+}
+.filter-option input {
+  margin-right: 0.8rem;
+  accent-color: #d4af37;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Product Grid */
+.shop-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+/* Product Card */
+.product-card {
+  background: #0a0a0a;
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.4s ease, border-color 0.4s ease;
+  display: flex;
+  flex-direction: column;
+}
+.product-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(212, 175, 55, 0.3);
+}
+
+.product-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 300px;
+  background: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.product-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.product-card:hover .product-img-wrapper img {
+  transform: scale(1.05);
+}
+.placeholder-text {
+  position: absolute;
+  color: #555;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.product-info {
+  padding: 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.product-category {
+  font-size: 11px;
+  color: #d4af37;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+.product-title {
+  font-size: 20px;
+  margin-bottom: 1rem;
+}
+.product-price {
+  font-size: 16px;
+  color: #ccc;
+  margin-bottom: 1.5rem;
+}
+.add-to-cart {
+  margin-top: auto;
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 0.8rem;
+  width: 100%;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.add-to-cart:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* Footer */
+.footer { 
+  padding: 8rem 5% 4rem; 
+  text-align: center; 
+  background: #000; 
+  border-top: 1px solid #111;
+}
+.footer h2 { 
+  font-size: 56px; 
+  margin-bottom: 3rem; 
+}
+/* Bulk Order Section */
+.bulk-order-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  background: #080808;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.bulk-image {
+  width: 100%;
+  height: 60vh;
+}
+.bulk-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.bulk-content {
+  padding: 4rem 8%;
+}
+.bulk-content h2 {
+  font-size: 42px;
+  margin-bottom: 0.5rem;
+  color: #d4af37;
+}
+.bulk-content h4 {
+  font-size: 14px;
+  color: #d4af37;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+.bulk-content p {
+  font-size: 16px;
+  color: #aaa;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+.bulk-benefits {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 3rem;
+}
+.bulk-benefits li {
+  font-size: 15px;
+  color: #ccc;
+  margin-bottom: 1rem;
+}
+.bulk-btn {
+  padding: 1.25rem 3rem;
+  background: #d4af37;
+  color: #000;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.bulk-btn:hover { background: #e6c555; }
+
+/* Bulk Modal */
+.bulk-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8); z-index: 2000; opacity: 0; visibility: hidden; transition: all 0.3s ease; backdrop-filter: blur(5px);
+}
+.bulk-overlay.active { opacity: 1; visibility: visible; }
+.bulk-modal {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -40%);
+  width: 90%; max-width: 500px; background: #0a0a0a; border: 1px solid rgba(212, 175, 55, 0.3);
+  padding: 3rem; border-radius: 12px; z-index: 2001; opacity: 0; visibility: hidden; transition: all 0.4s ease;
+}
+.bulk-modal.active { opacity: 1; visibility: visible; transform: translate(-50%, -50%); }
+.bulk-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.bulk-header h3 { font-size: 28px; color: #d4af37; margin: 0; }
+.bulk-close { cursor: pointer; font-size: 32px; color: #aaa; line-height: 1; }
+.bulk-form { display: flex; flex-direction: column; gap: 1.5rem; }
+.bulk-form input, .bulk-form textarea {
+  padding: 1rem; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #fff; font-size: 15px; outline: none; transition: border-color 0.3s; font-family: 'Inter', sans-serif;
+}
+.bulk-form input:focus, .bulk-form textarea:focus { border-color: #d4af37; }
+.bulk-form button {
+  padding: 1.2rem; background: #d4af37; color: #000; border: none; font-weight: 500; letter-spacing: 2px; cursor: pointer; text-transform: uppercase; transition: background 0.3s;
+}
+.bulk-form button:hover { background: #e6c555; }
+.footer-bottom { 
+  border-top: 1px solid rgba(255,255,255,0.05); 
+  padding-top: 3rem; 
+  color: #555; 
+  font-size: 14px; 
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .shop-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 992px) {
+  body { overflow-x: hidden; }
+  .shop-layout { flex-direction: column; align-items: stretch; }
+  .sidebar { width: 100%; position: static; }
+  .shop-grid { grid-template-columns: repeat(3, 1fr); width: 100%; }
+  .bulk-order-section { grid-template-columns: 1fr; }
+  .bulk-image { height: 40vh; }
+  .bulk-content { padding: 4rem 5%; text-align: center; }
+}
+@media (max-width: 768px) {
+  .shop-grid { grid-template-columns: repeat(2, 1fr); }
+  .shop-title { font-size: 48px; }
+  .nav { padding: 1.5rem 1rem; flex-direction: row; justify-content: space-between; align-items: center; text-align: left; }
+  .nav-right { gap: 1.5rem !important; justify-content: center; }
+}
+@media (max-width: 500px) {
+  .shop-grid { grid-template-columns: 1fr; }
+}
+
+/* Cart Drawer UI */
+.cart-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7); z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.3s ease; backdrop-filter: blur(5px);
+}
+.cart-overlay.active { opacity: 1; visibility: visible; }
+.cart-drawer {
+  position: fixed; top: 0; right: -400px; width: 400px; height: 100%;
+  background: #0a0a0a; border-left: 1px solid rgba(255,255,255,0.05); z-index: 1001; transition: right 0.4s ease; padding: 2rem; display: flex; flex-direction: column; max-width: 100%;
+}
+.cart-drawer.active { right: 0; }
+.cart-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 1rem; margin-bottom: 2rem; }
+.cart-close { cursor: pointer; font-size: 28px; color: #aaa; transition: color 0.3s; line-height: 1; }
+.cart-close:hover { color: #fff; }
+.cart-items { flex: 1; overflow-y: auto; padding-right: 10px; }
+.cart-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+.cart-item-img { width: 70px; height: 70px; background: #111; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #555; font-size: 10px; }
+.cart-item-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.cart-item-title { font-size: 14px; margin-bottom: 0.2rem; }
+.cart-item-price { color: #d4af37; font-size: 13px; }
+.cart-item-remove { font-size: 12px; color: #888; text-decoration: underline; cursor: pointer; align-self: flex-start; margin-top: 0.5rem; }
+.cart-footer { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; margin-top: auto; }
+.cart-total { display: flex; justify-content: space-between; font-size: 18px; margin-bottom: 1.5rem; }
+.checkout-btn { background: #d4af37; color: #000; padding: 1.2rem; width: 100%; border: none; text-transform: uppercase; letter-spacing: 2px; font-size: 14px; cursor: pointer; font-weight: 500; transition: background 0.3s; }
+.checkout-btn:hover { background: #e6c555; }
+
+/* Badge & Heart Icons */
+.cart-icon-wrapper { position: relative; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.cart-badge { position: absolute; top: -6px; right: -8px; background: #d4af37; color: #000; font-size: 10px; font-weight: bold; padding: 2px 5px; border-radius: 10px; display: none; }
+.cart-badge.active { display: block; }
+.heart-icon { position: absolute; top: 1rem; right: 1rem; background: rgba(0,0,0,0.5); padding: 8px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; z-index: 10; backdrop-filter: blur(4px); }
+.heart-icon:hover { background: rgba(0,0,0,0.8); }
+.heart-icon svg { stroke: #fff; transition: fill 0.3s, stroke 0.3s; }
+.heart-icon.active svg { fill: #ff4757; stroke: #ff4757; }
+</style>
+</head>
+<body>
+
+<nav class="nav serif">
+  <div class="nav-left">
+    <a href="index.html" style="font-weight: 500; font-size: 20px; display: flex; align-items: center; gap: 0.8rem; text-decoration: none; color: #fff;">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="1.2" stroke-linejoin="round">
+        <path d="M12 18c-2 0-3-2.5-3-5s1-4 3-4 3 1.5 3 4-1 5-3 5z" fill="#d4af37"/>
+        <path d="M9.5 13h5 M10 15h4" stroke="#000" stroke-width="1"/>
+        <circle cx="12" cy="7" r="2" fill="#d4af37"/>
+        <path d="M11 5 C 10 3.5, 8.5 3, 8.5 3 M13 5 C 14 3.5, 15.5 3, 15.5 3" stroke-linecap="round"/>
+        <path d="M10 8 C 7 6, 4 7, 3 10 C 3 12, 6 13, 8 12 L 10 8 Z" fill="rgba(212,175,55,0.2)"/>
+        <path d="M14 8 C 17 6, 20 7, 21 10 C 21 12, 18 13, 16 12 L 14 8 Z" fill="rgba(212,175,55,0.2)"/>
+        <path d="M10 11 C 8 12, 6 14, 7 16 C 8 17, 10 15, 10 13 Z" fill="rgba(212,175,55,0.2)"/>
+        <path d="M14 11 C 16 12, 18 14, 17 16 C 16 17, 14 15, 14 13 Z" fill="rgba(212,175,55,0.2)"/>
+      </svg>
+      <div style="display: flex; flex-direction: column; line-height: 1.2;">
+        <span>HIVE & HERITAGE</span>
+        <span style="font-size: 11px; color: #d4af37; letter-spacing: 3px; margin-top: 3px;">PURE RAW HONEY</span>
+      </div>
+    </a>
+  </div>
+  <div class="nav-right" style="display: flex; gap: 2.5rem; align-items: center;">
+    <div class="cart-icon-wrapper" id="cart-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      <span class="cart-badge" id="cart-badge">0</span>
+    </div>
+  </div>
+</nav>
+
+<section class="shop-header">
+  <h1 class="shop-title serif">The Collection</h1>
+  <p class="shop-subtitle sans">Experience the purest flavors of Assam.</p>
+</section>
+
+<!-- Shop Layout (Sidebar + Grid) -->
+<div class="shop-layout">
+  
+  <!-- Sidebar Filters -->
+  <aside class="sidebar">
+    <h3 class="sidebar-title serif">Filters</h3>
+    
+    <div class="filter-group">
+      <h4 class="sans">Category</h4>
+      <label class="filter-option sans">
+        <input type="checkbox" value="raw" class="filter-cb" data-type="category"> Raw Honey
+      </label>
+      <label class="filter-option sans">
+        <input type="checkbox" value="wild" class="filter-cb" data-type="category"> Wild Forest
+      </label>
+      <label class="filter-option sans">
+        <input type="checkbox" value="infused" class="filter-cb" data-type="category"> Infused
+      </label>
+      <label class="filter-option sans">
+        <input type="checkbox" value="comb" class="filter-cb" data-type="category"> Comb Honey
+      </label>
+    </div>
+
+    <div class="filter-group">
+      <h4 class="sans">Price</h4>
+      <label class="filter-option sans">
+        <input type="checkbox" value="under30" class="filter-cb" data-type="price"> Under $30
+      </label>
+      <label class="filter-option sans">
+        <input type="checkbox" value="30to50" class="filter-cb" data-type="price"> $30 - $50
+      </label>
+      <label class="filter-option sans">
+        <input type="checkbox" value="over50" class="filter-cb" data-type="price"> Over $50
+      </label>
+    </div>
+
+    <div class="filter-group">
+      <h4 class="sans">Size</h4>
+      <label class="filter-option sans">
+        <input type="checkbox" value="250g" class="filter-cb" data-type="size"> 250g
+      </label>
+      <label class="filter-option sans">
+        <input type="checkbox" value="500g" class="filter-cb" data-type="size"> 500g
+      </label>
+      <label class="filter-option sans">
+        <input type="checkbox" value="1000g" class="filter-cb" data-type="size"> 1000g
+      </label>
+    </div>
+  </aside>
+
+  <!-- Products Grid -->
+  <div class="shop-grid" id="product-grid">
+    <!-- Products injected by JS -->
+  </div>
+  
+</div>
+
+<!-- Bulk Orders Banner -->
+<section class="bulk-order-section">
+  <div class="bulk-image">
+    <img src="images/shopbulk.png" alt="Premium Honey Collection">
+  </div>
+  <div class="bulk-content">
+    <h2 class="serif">Corporate & Bulk Orders</h2>
+    <h4 class="sans">Special Pricing on Premium Collections</h4>
+    <p class="sans">Whether it's for premium corporate gifting, wedding favors, or stocking up your wellness pantry, Hive & Heritage offers tailored solutions.</p>
+    <ul class="bulk-benefits sans">
+      <li>✓ Exclusive discounts up to 25% off on bulk orders</li>
+      <li>✓ Custom branding & elegant packaging options</li>
+      <li>✓ Dedicated account manager for smooth processing</li>
+    </ul>
+    <button class="bulk-btn sans" onclick="openBulkModal()">Enquire Now</button>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer" style="padding: 4rem 0;">
+  <div class="footer-bottom sans" style="border-top: none; padding-top: 0;">
+    &copy; 2026 Hive & Heritage. All rights reserved.
+  </div>
+</footer>
+<!-- Cart Drawer -->
+<div class="cart-overlay" id="cart-overlay"></div>
+<div class="cart-drawer" id="cart-drawer">
+  <div class="cart-header">
+    <h3 class="serif" style="font-size: 24px; margin: 0;">Your Cart</h3>
+    <span class="cart-close" id="cart-close">&times;</span>
+  </div>
+  
+  <div class="cart-items" id="cart-items-container">
+    <!-- Cart items injected here -->
+  </div>
+  
+  <div class="cart-footer">
+    <div class="cart-total serif">
+      <span>Subtotal</span>
+      <span id="cart-total-price">$0.00</span>
+    </div>
+    <button class="checkout-btn sans" id="checkout-btn">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- Bulk Order Modal -->
+<div class="bulk-overlay" id="bulk-overlay" onclick="closeBulkModal()"></div>
+<div class="bulk-modal" id="bulk-modal">
+  <div class="bulk-header">
+    <h3 class="serif">Bulk Enquiry</h3>
+    <span class="bulk-close" onclick="closeBulkModal()">&times;</span>
+  </div>
+  <form class="bulk-form" onsubmit="submitBulkOrder(event)">
+    <input type="text" placeholder="Your Name" class="sans" required>
+    <input type="email" placeholder="Email Address" class="sans" required>
+    <input type="tel" placeholder="Phone Number" class="sans">
+    <textarea placeholder="Tell us about your requirements (quantity, event type, etc.)" class="sans" rows="4" required></textarea>
+    <button type="submit" class="sans">Send Enquiry</button>
+  </form>
+</div>
+
+<script src="shop.js"></script>
+</body>
+</html>
